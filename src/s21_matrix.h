@@ -5,6 +5,8 @@
 // Standard Libraries
 #include <stdio.h>
 #include <math.h>
+#include <stddef.h>
+#include <stdlib.h>
 
 //Types
 typedef struct matrix_struct {
@@ -14,8 +16,20 @@ typedef struct matrix_struct {
 } matrix_t;
 
 // Macros
-#define SUCCESS 1
-#define FAILURE 0
+// Operations Return Status
+#define SUCCESS 0
+#define FAILURE 1
+#define ERROR 2
+
+// 0 - OK
+// 1 - Error, incorrect matrix
+// 2 - Calculation error (mismatched matrix sizes; matrix for which calculations cannot be performed, etc.)
+
+
+// Comparision Return Status
+#define COMP_SUCCESS 1
+#define COMP_FAILURE 0
+
 
 //Functions
 
@@ -44,5 +58,8 @@ int s21_determinant(matrix_t *A, double *result);
 // Inverse matrix
 int s21_inverse_matrix(matrix_t *A, matrix_t *result);
 
+// Helper functions
+void print_matrix(matrix_t *src);
+int assign_value(matrix_t *dst, double src[]);
 #endif
 

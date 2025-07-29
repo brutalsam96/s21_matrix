@@ -1,9 +1,10 @@
 #include "s21_matrix.h"
 
 int s21_create_matrix(int rows, int columns, matrix_t *result) {
-
     if(result == NULL) return FAILURE;
     if(!rows && !columns) return ERROR;
+
+    int return_code = 0;
     
     result->rows = rows;
     result->columns = columns;
@@ -11,6 +12,6 @@ int s21_create_matrix(int rows, int columns, matrix_t *result) {
     for(int i = 0; i < rows; ++i) {
         result->matrix[i] = calloc(columns, sizeof(double));
     }
-    
-    return SUCCESS;
+    return_code = SUCCESS;
+    return return_code;
 }

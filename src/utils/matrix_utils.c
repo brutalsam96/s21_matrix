@@ -18,3 +18,17 @@ int assign_value(matrix_t *dst, double src[]) {
     }
     return SUCCESS;
 }
+
+int compare_double_7p(double a, double b) {
+    int return_code = COMP_SUCCESS;
+    double epsilon = 1e-7;
+    
+    // if (fabs(a - b) > epsilon * fmax(fabs(a), fabs(b))) {
+    // return_code = COMP_FAILURE;
+    // }
+    
+    if(!(fabs(a-b)< epsilon)){
+        return_code = COMP_FAILURE;
+    }
+    return return_code;
+}

@@ -3,7 +3,7 @@
 void print_matrix(matrix_t *src) {
     for(int i = 0; i < src->rows; i++) {
         for(int j = 0; j < src->columns; j++){
-            printf("%.2lf ", src->matrix[i][j]);
+            printf("%lf ", src->matrix[i][j]);
         }
         printf("\n");
     }

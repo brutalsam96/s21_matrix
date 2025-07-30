@@ -6,7 +6,7 @@ int s21_eq_matrix(matrix_t *A, matrix_t *B) {
 
     int return_code = COMP_SUCCESS;
     
-    if(A->columns == B->columns && A->columns == B->columns) {
+    if(A->columns == B->columns && A->rows == B->rows) {
         int rows = A->rows, cols = B->columns;
         for(int i = 0; i < rows; ++i){
             for(int j = 0; j < cols; ++j){
@@ -23,4 +23,5 @@ int s21_eq_matrix(matrix_t *A, matrix_t *B) {
 // TEST CASES
 /*
 1. The comparison must be up to and including 7 decimal places.
+2. Test different dimensions
 */

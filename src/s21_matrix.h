@@ -62,5 +62,6 @@ int s21_inverse_matrix(matrix_t *A, matrix_t *result);
 void print_matrix(matrix_t *src);
 int assign_value(matrix_t *dst, double src[]);
 int compare_double_7p(double a, double b);
+int get_minor(int rows, int cols, matrix_t *src, matrix_t *dst);
 #endif
 

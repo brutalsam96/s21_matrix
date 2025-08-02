@@ -27,3 +27,4 @@ s21_mult_number_suite(),
   return (failed == 0) ? EXIT_SUCCESS : EXIT_FAILURE;
 }
 
+//TODO need test case for 1x1 2x2 matrices

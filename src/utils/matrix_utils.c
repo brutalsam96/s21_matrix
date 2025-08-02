@@ -32,3 +32,21 @@ int compare_double_7p(double a, double b) {
     }
     return return_code;
 }
+
+int get_minor(int rows, int cols, matrix_t *src, matrix_t *dst) {
+    if(src == NULL) return 1;
+    int dst_row = 0; 
+    if(s21_create_matrix(src->rows - 1, src-> columns - 1, dst)) return 1;
+    for(int i = 0; i < src->rows; ++i) {
+        if(i == rows) continue;
+        int dst_col = 0;
+        for(int j = 0; j < src->columns; ++j){
+            if(j == cols) continue;
+            // printf("%lf\n", src->matrix[i][j]);
+            dst->matrix[dst_row][dst_col] = src->matrix[i][j];
+            dst_col++;
+        }
+        dst_row++;
+    }
+    return 0;
+}

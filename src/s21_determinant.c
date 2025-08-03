@@ -6,6 +6,7 @@ int s21_determinant(matrix_t *A, double *result) {
     if(A->columns != A->rows) return ERROR;
 
     int n = A->rows;
+    // print_matrix(A);
     
     if(n == 1) {
         *result = A->matrix[0][0];
@@ -16,24 +17,18 @@ int s21_determinant(matrix_t *A, double *result) {
         matrix_t minor;
         int sign = 1;
         s21_create_matrix(n,n, &minor);
+        
         for(int i = 0; i < n; i++) {
-            if(fabs(A->matrix[0][A->columns]) > __DBL_EPSILON__) {
-                get_minor(n,n,A,&minor);
-                double new_n = n;
-                det += sign * A->matrix[0][n] * s21_determinant(&minor, &new_n);
+            if(fabs(A->matrix[0][i]) > __DBL_EPSILON__) {
+                get_minor(0,i,A,&minor);
+                double minor_det;
+                s21_determinant(&minor, &minor_det);
+                det += sign * A->matrix[0][i] * minor_det;
             }
             sign = -sign;
         }
         *result = det;
-        return SUCCESS;
+        s21_remove_matrix(&minor);
     }
-    
-    int return_code = ERROR;
-    if (A->columns > 2 && A->rows > 2) {
-        
-    } else {
-        if (A->columns == 1 && A->rows == 1) {
-        *result = A->matrix[0][0]; //TODO NEED TO SEE IF THIS CASE MIGHT BE CORRECT, AND COMPARE IT WITH OTHER FUNCTION
-        }
-    }
+    return SUCCESS;
 }

@@ -6,7 +6,7 @@ GCOVFLAGS = -fprofile-arcs -ftest-coverage
 LDFLAGS = -lcheck -lm -lpthread -lsubunit
 
 # Sources and Objects
-SRC_LIB = s21_calc_complements.c s21_create_matrix.c s21_determinant.c s21_eq_matrix.c s21_mult_matrix.c s21_mult_number.c s21_remove_matrix.c s21_sub_matrix.c s21_sum_matrix.c s21_transpose.c utils/matrix_utils.c
+SRC_LIB = s21_calc_complements.c s21_create_matrix.c s21_determinant.c s21_eq_matrix.c s21_mult_matrix.c s21_mult_number.c s21_remove_matrix.c s21_sub_matrix.c s21_sum_matrix.c s21_transpose.c s21_inverse_matrix.c utils/matrix_utils.c
 OBJ_LIB = $(SRC_LIB:.c=.o)
 LIB_NAME = s21_matrix.a
 
@@ -39,7 +39,7 @@ $(TEST_EXEC): tests/main.o $(TEST_OBJS) $(LIB_NAME)
 
 testdbg: tests/main.o $(TEST_OBJS) $(LIB_NAME)
 	$(CC) $(CFLAGS) -g -O0 -o a.out $^ $(LDFLAGS)
-	./a.out
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose --num-callers=50 ./a.out
 
 # Run tests
 run_tests: $(TEST_EXEC)

@@ -164,6 +164,7 @@ START_TEST(test_inverse_matrix_7) {
   s21_remove_matrix(&A);
 }
 END_TEST
+
 Suite *s21_inverse_matrix_suite(void) {
     Suite *s = suite_create("inverse_matrix_test");
     TCase *tc = tcase_create("Core");

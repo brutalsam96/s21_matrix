@@ -11,7 +11,7 @@ int s21_sub_matrix(matrix_t *A, matrix_t *B, matrix_t *result){
         if(s21_create_matrix(rows, cols, result) != SUCCESS) return FAILURE;
         for(int i = 0; i < rows; ++i){
             for(int j = 0; j < cols; ++j){
-                result->matrix[i][j] = A->matrix[i][j] + B->matrix[i][j];
+                result->matrix[i][j] = A->matrix[i][j] - B->matrix[i][j];
             }
         }
         return_code = SUCCESS;

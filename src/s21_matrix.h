@@ -2,6 +2,13 @@
 
 #define S21_MATRIX
 
+// Коды
+#define OK 0
+#define INCORRECT_MATRIX 1
+#define CALCULATION_ERROR 2
+
+ 
+
 // Standard Libraries
 #include <stdio.h>
 #include <math.h>
@@ -63,5 +70,6 @@ void print_matrix(matrix_t *src);
 int assign_value(matrix_t *dst, double src[]);
 int compare_double_7p(double a, double b);
 int get_minor(int rows, int cols, matrix_t *src, matrix_t *dst);
+void s21_matrix_init(matrix_t *A);
 #endif
 

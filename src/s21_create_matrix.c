@@ -2,7 +2,7 @@
 
 int s21_create_matrix(int rows, int columns, matrix_t *result) {
     if(result == NULL) return FAILURE;
-    if(!rows && !columns) return ERROR;
+    if(!rows && !columns || rows < 0 || columns < 0) return FAILURE;
 
     int return_code = 0;
     

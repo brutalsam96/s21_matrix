@@ -7,7 +7,7 @@ int s21_sum_matrix(matrix_t *A, matrix_t *B, matrix_t *result){
     int return_code = ERROR;
     
     if(A->columns == B->columns && A->rows == B->rows) {
-        int rows = A->rows, cols = B->columns;
+        int rows = A->rows, cols = A->columns;
         if(s21_create_matrix(rows, cols, result) != SUCCESS) return FAILURE;
         for(int i = 0; i < rows; ++i){
             for(int j = 0; j < cols; ++j){

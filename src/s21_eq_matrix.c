@@ -4,16 +4,16 @@ int s21_eq_matrix(matrix_t *A, matrix_t *B) {
 
     if(A == NULL || B == NULL) return COMP_FAILURE;
 
-    int return_code = COMP_SUCCESS;
+    int return_code = COMP_FAILURE;
     
     if(A->columns == B->columns && A->rows == B->rows) {
         int rows = A->rows, cols = B->columns;
         for(int i = 0; i < rows; ++i){
             for(int j = 0; j < cols; ++j){
-                // if(A->matrix[i][j]!= B->matrix[i][j]) return_code = COMP_FAILURE;
-                if(!(compare_double_7p(A->matrix[i][j], B->matrix[i][j]))) return_code = COMP_FAILURE;
+                if(!(compare_double_7p(A->matrix[i][j], B->matrix[i][j]))) return COMP_FAILURE;
             }
         }
+        return_code = COMP_SUCCESS;
     }
     
     return return_code;

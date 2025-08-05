@@ -22,12 +22,9 @@ int assign_value(matrix_t *dst, double src[]) {
 int compare_double_7p(double a, double b) {
     int return_code = COMP_SUCCESS;
     double epsilon = 1e-7;
+ 
     
-    // if (fabs(a - b) > epsilon * fmax(fabs(a), fabs(b))) {
-    // return_code = COMP_FAILURE;
-    // }
-    
-    if(!(fabs(a-b)< epsilon)){
+    if(!(fabs(a-b) <= epsilon)){
         return_code = COMP_FAILURE;
     }
     return return_code;
@@ -49,4 +46,11 @@ int get_minor(int rows, int cols, matrix_t *src, matrix_t *dst) {
         dst_row++;
     }
     return 0;
+}
+
+void s21_matrix_init(matrix_t *A) {
+    if(!A) return;
+    A->rows = 0;
+    A->columns = 0;
+    A->matrix = NULL;
 }

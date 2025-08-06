@@ -18,7 +18,7 @@ TEST_EXEC = test
 # Coverage
 COV_INFO = coverage.info
 COV_REPORT_DIR = coverage_report
-COV_EXCLUDES = '*/tests/*' '/usr/*'
+COV_EXCLUDES = '*/tests/*' '/usr/*' 'utils/*'
 
 # Default Target
 .PHONY: all run_tests clean gcov coverage rebuild
@@ -36,6 +36,7 @@ $(LIB_NAME): $(OBJ_LIB)
 # Build test binary
 $(TEST_EXEC): tests/main.o $(TEST_OBJS) $(LIB_NAME)
 	$(CC) $(CFLAGS) $(GCOVFLAGS) $^ $(LDFLAGS) -o $@
+	./test
 
 testdbg: tests/main.o $(TEST_OBJS) $(LIB_NAME)
 	$(CC) $(CFLAGS) -g -O0 -o a.out $^ $(LDFLAGS)
@@ -72,12 +73,8 @@ clean:
 	rm -f $(OBJ_LIB) $(LIB_NAME) $(TEST_OBJS) $(TEST_EXEC) tests/*.o a.out test *.gch
 	rm -f *.gcno *.gcda *.gcov *.info
 	rm -rf $(COV_REPORT_DIR)
-	rm -f tests/*.gcno tests/*.gcda tests/*.gcov tests/*.info
+	rm -f tests/*.gcno tests/*.gcda tests/*.gcov tests/*.info utils/*.gcno utils/*.gcda
 
 
 # Full rebuild
 rebuild: clean all
-
-
-clang:
-	clang-format --style=Google -i *.c *.h tests/*.c tests/*.h

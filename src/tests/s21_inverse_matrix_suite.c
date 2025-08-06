@@ -171,13 +171,13 @@ Suite *s21_inverse_matrix_suite(void) {
 
   tcase_add_test(tc, test_inverse_matrix_1);
   tcase_add_test(tc, test_inverse_matrix_2);
-  // tcase_add_test(tc, test_inverse_matrix_3);
-  // tcase_add_test(tc, test_inverse_matrix_4);
-  // tcase_add_test(tc, test_inverse_matrix_5);
-  // tcase_add_test(tc, test_inverse_fractions);
-  // tcase_add_test(tc, test_inverse_singular);
-  // tcase_add_test(tc, test_inverse_matrix_6);
-  // tcase_add_test(tc, test_inverse_matrix_7);
+  tcase_add_test(tc, test_inverse_matrix_3);
+  tcase_add_test(tc, test_inverse_matrix_4);
+  tcase_add_test(tc, test_inverse_matrix_5);
+  tcase_add_test(tc, test_inverse_fractions);
+  tcase_add_test(tc, test_inverse_singular);
+  tcase_add_test(tc, test_inverse_matrix_6);
+  tcase_add_test(tc, test_inverse_matrix_7);
 
   suite_add_tcase(s, tc);
   return s;

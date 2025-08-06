@@ -27,7 +27,6 @@ START_TEST(test_inverse_matrix_1) {
 
   ck_assert_int_eq(s21_inverse_matrix(&A, &res), 0);
 
-  
   ck_assert_int_eq(s21_eq_matrix(&res, &original), 1);
 
   s21_remove_matrix(&A);

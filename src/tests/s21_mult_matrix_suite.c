@@ -80,7 +80,7 @@ START_TEST(test_mult_matrix_3) {
 
   s21_create_matrix(2, 2, &B);
   B.matrix[0][0] = 1;
-  B.matrix[0][1] = 5; 
+  B.matrix[0][1] = 5;
   B.matrix[1][0] = 8;
   B.matrix[1][1] = 8;
 

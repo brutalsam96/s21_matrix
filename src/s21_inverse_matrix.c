@@ -27,17 +27,14 @@ int s21_inverse_matrix(matrix_t *A, matrix_t *result) {
 
   } else {
     // n >= 3: A^{-1} = adj(A) / det(A) where adj(A) = transpose(cofactor(A))
-    s21_create_matrix(A->rows, A->columns, result);
     s21_calc_complements(A, result);
 
     matrix_t new_res;
-    s21_create_matrix(A->rows, A->columns, &new_res);
-
+    // Do not pre-allocate new_res; s21_transpose will allocate it.
     s21_transpose(result, &new_res);
-
     s21_mult_number(&new_res, 1.0 / det, result);
-
     s21_remove_matrix(&new_res);
+
     return_code = SUCCESS;
   }
   return return_code;

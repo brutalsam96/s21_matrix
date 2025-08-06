@@ -33,7 +33,6 @@ START_TEST(test_create_matrix_invalid_3) {
 }
 END_TEST
 
-
 Suite *s21_create_matrix_suite(void) {
   Suite *s = suite_create("s21_create");
   TCase *tc = tcase_create("Core");
@@ -41,7 +40,8 @@ Suite *s21_create_matrix_suite(void) {
   tcase_add_test(tc, test_create_matrix_success);
   tcase_add_test(tc, test_create_matrix_invalid);
   tcase_add_test(tc, test_create_matrix_invalid_2);
-  tcase_add_test(tc, test_create_matrix_invalid_3);;
+  tcase_add_test(tc, test_create_matrix_invalid_3);
+  ;
 
   suite_add_tcase(s, tc);
   return s;

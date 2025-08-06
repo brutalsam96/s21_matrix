@@ -98,7 +98,7 @@ END_TEST
 Suite *s21_sub_matrix_suite(void) {
   Suite *s = suite_create("s21_sub_matrix");
   TCase *tc = tcase_create("Core");
-  
+
   tcase_add_test(tc, test_sub_matrix);
   tcase_add_test(tc, test_sub_matrix_error);
   tcase_add_test(tc, test_sub_matrix_error_2);
@@ -106,7 +106,6 @@ Suite *s21_sub_matrix_suite(void) {
   tcase_add_test(tc, test_sub_matrix_error_4);
   tcase_add_test(tc, test_sub_matrix_error_5);
   tcase_add_test(tc, test_sub_matrix_error_6);
-
 
   suite_add_tcase(s, tc);
   return s;

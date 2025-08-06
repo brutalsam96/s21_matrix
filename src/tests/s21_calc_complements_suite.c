@@ -177,8 +177,8 @@ START_TEST(test_calc_complements_6) {
 END_TEST
 
 Suite *s21_calc_complements_suite(void) {
-    Suite *s = suite_create("calc_components_test");
-    TCase *tc = tcase_create("Core");
+  Suite *s = suite_create("calc_components_test");
+  TCase *tc = tcase_create("Core");
 
   tcase_add_test(tc, test_calc_complements_1);
   tcase_add_test(tc, test_calc_complements_2);
@@ -188,6 +188,6 @@ Suite *s21_calc_complements_suite(void) {
   tcase_add_test(tc, test_calc_complements_identity);
   tcase_add_test(tc, test_calc_complements_6);
 
-    suite_add_tcase(s, tc);
-    return s;
+  suite_add_tcase(s, tc);
+  return s;
 }

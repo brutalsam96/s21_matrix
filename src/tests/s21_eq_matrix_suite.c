@@ -62,7 +62,6 @@ START_TEST(test_eq_matrix_diff_size_2) {
 }
 END_TEST
 
-
 Suite *s21_eq_matrix_suite(void) {
   Suite *s = suite_create("s21_is_eq");
   TCase *tc = tcase_create("Core");

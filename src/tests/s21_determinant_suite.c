@@ -9,7 +9,7 @@ START_TEST(test_determinant_1) {
   A.matrix[1][0] = 3;
   A.matrix[1][1] = 4;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
 
   ck_assert_double_eq_tol(res, original, 1e-7);
 
@@ -32,7 +32,7 @@ START_TEST(test_determinant_2) {
   A.matrix[2][1] = 8;
   A.matrix[2][2] = 9;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
 
   ck_assert_double_eq_tol(res, original, 1e-7);
 
@@ -55,7 +55,7 @@ START_TEST(test_determinant_3) {
   A.matrix[2][1] = 8;
   A.matrix[2][2] = 9;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
 
   ck_assert_double_eq_tol(res, original, 1e-7);
 
@@ -78,7 +78,7 @@ START_TEST(test_determinant_4) {
   A.matrix[2][1] = 8;
   A.matrix[2][2] = 9;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
 
   ck_assert_double_eq_tol(res, original, 1e-7);
 
@@ -101,7 +101,7 @@ START_TEST(test_determinant_5) {
   A.matrix[2][1] = 5;
   A.matrix[2][2] = 6;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
 
   ck_assert_double_eq_tol(res, original, 1e-7);
 
@@ -167,7 +167,7 @@ START_TEST(test_determinant_zero_row) {
   A.matrix[2][1] = 5;
   A.matrix[2][2] = 6;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
   ck_assert_double_eq_tol(res, 0.0, 1e-7);
 
   s21_remove_matrix(&A);
@@ -189,7 +189,7 @@ START_TEST(test_determinant_duplicate_rows) {
   A.matrix[2][1] = 5;
   A.matrix[2][2] = 6;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
   ck_assert_double_eq_tol(res, 0.0, 1e-7);
 
   s21_remove_matrix(&A);
@@ -207,7 +207,7 @@ START_TEST(test_determinant_identity) {
     }
   }
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
   ck_assert_double_eq_tol(res, 1.0, 1e-7);
 
   s21_remove_matrix(&A);
@@ -229,7 +229,7 @@ START_TEST(test_determinant_upper_triangular) {
   A.matrix[2][1] = 0;
   A.matrix[2][2] = 6;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
   ck_assert_double_eq_tol(res, 2 * 4 * 6, 1e-7);
 
   s21_remove_matrix(&A);
@@ -243,7 +243,7 @@ START_TEST(test_determinant_1x1) {
   s21_create_matrix(1, 1, &A);
   A.matrix[0][0] = 42.0;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
   ck_assert_double_eq_tol(res, 42.0, 1e-7);
 
   s21_remove_matrix(&A);
@@ -265,7 +265,7 @@ START_TEST(test_determinant_negative_fractions) {
   A.matrix[2][1] = 8.0;
   A.matrix[2][2] = -9.0;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
   ck_assert_double_eq_tol(res, 428.625, 1e-07);
 
   s21_remove_matrix(&A);
@@ -287,7 +287,7 @@ START_TEST(test_determinant_tiny_values) {
   A.matrix[2][1] = 8e-10;
   A.matrix[2][2] = 9e-10;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
   ck_assert_double_eq_tol(res, 0.0, 1e-20);
   s21_remove_matrix(&A);
 }
@@ -315,7 +315,7 @@ START_TEST(test_determinant_large_4x4) {
   A.matrix[3][2] = 3;
   A.matrix[3][3] = 1;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
   ck_assert_double_eq_tol(res, 24.0, 1e-07);
 
   s21_remove_matrix(&A);
@@ -337,36 +337,35 @@ START_TEST(test_determinant_almost_identity) {
   A.matrix[2][1] = 0.0;
   A.matrix[2][2] = 0.999999;
 
-  ck_assert_int_eq(s21_determinant(&A, &res),  0);
+  ck_assert_int_eq(s21_determinant(&A, &res), 0);
   ck_assert_double_eq_tol(res, 0.999999, 1e-7);
 
   s21_remove_matrix(&A);
 }
 END_TEST
 
-
 Suite *s21_determinant_suite(void) {
-    Suite *s = suite_create("determinant_test");
-    TCase *tc = tcase_create("Core");
+  Suite *s = suite_create("determinant_test");
+  TCase *tc = tcase_create("Core");
 
-    tcase_add_test(tc, test_determinant_1);
-    tcase_add_test(tc, test_determinant_2);
-    tcase_add_test(tc, test_determinant_3);
-    tcase_add_test(tc, test_determinant_4);
-    tcase_add_test(tc, test_determinant_5);
-    tcase_add_test(tc, test_determinant_6);
-    tcase_add_test(tc, test_determinant_7);
-    tcase_add_test(tc, test_determinant_8);
-    tcase_add_test(tc, test_determinant_zero_row);
-    tcase_add_test(tc, test_determinant_duplicate_rows);
-    tcase_add_test(tc, test_determinant_identity);
-    tcase_add_test(tc, test_determinant_upper_triangular);
-    tcase_add_test(tc, test_determinant_1x1);
-    tcase_add_test(tc, test_determinant_negative_fractions);
-    tcase_add_test(tc, test_determinant_tiny_values);
-    tcase_add_test(tc, test_determinant_large_4x4);
-    tcase_add_test(tc, test_determinant_almost_identity);
+  tcase_add_test(tc, test_determinant_1);
+  tcase_add_test(tc, test_determinant_2);
+  tcase_add_test(tc, test_determinant_3);
+  tcase_add_test(tc, test_determinant_4);
+  tcase_add_test(tc, test_determinant_5);
+  tcase_add_test(tc, test_determinant_6);
+  tcase_add_test(tc, test_determinant_7);
+  tcase_add_test(tc, test_determinant_8);
+  tcase_add_test(tc, test_determinant_zero_row);
+  tcase_add_test(tc, test_determinant_duplicate_rows);
+  tcase_add_test(tc, test_determinant_identity);
+  tcase_add_test(tc, test_determinant_upper_triangular);
+  tcase_add_test(tc, test_determinant_1x1);
+  tcase_add_test(tc, test_determinant_negative_fractions);
+  tcase_add_test(tc, test_determinant_tiny_values);
+  tcase_add_test(tc, test_determinant_large_4x4);
+  tcase_add_test(tc, test_determinant_almost_identity);
 
-    suite_add_tcase(s, tc);
-    return s;
+  suite_add_tcase(s, tc);
+  return s;
 }

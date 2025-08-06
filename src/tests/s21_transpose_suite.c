@@ -99,7 +99,6 @@ START_TEST(test_determinant_1) {
 }
 END_TEST
 
-
 Suite *s21_transpose_suite(void) {
   Suite *s = suite_create("s21_transpose");
   TCase *tc = tcase_create("Core");

@@ -27,6 +27,7 @@ START_TEST(test_inverse_matrix_1) {
 
   ck_assert_int_eq(s21_inverse_matrix(&A, &res), 0);
 
+  
   ck_assert_int_eq(s21_eq_matrix(&res, &original), 1);
 
   s21_remove_matrix(&A);
@@ -166,8 +167,8 @@ START_TEST(test_inverse_matrix_7) {
 END_TEST
 
 Suite *s21_inverse_matrix_suite(void) {
-    Suite *s = suite_create("inverse_matrix_test");
-    TCase *tc = tcase_create("Core");
+  Suite *s = suite_create("inverse_matrix_test");
+  TCase *tc = tcase_create("Core");
 
   tcase_add_test(tc, test_inverse_matrix_1);
   tcase_add_test(tc, test_inverse_matrix_2);
@@ -179,6 +180,6 @@ Suite *s21_inverse_matrix_suite(void) {
   tcase_add_test(tc, test_inverse_matrix_6);
   tcase_add_test(tc, test_inverse_matrix_7);
 
-    suite_add_tcase(s, tc);
-    return s;
+  suite_add_tcase(s, tc);
+  return s;
 }

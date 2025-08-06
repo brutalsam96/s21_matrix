@@ -46,6 +46,12 @@ run_tests: $(TEST_EXEC)
 	-./$(TEST_EXEC)
 
 rerun_tests: clean $(TEST_EXEC) run_tests
+	
+google_style_apply:
+	find . \( -name "*.c" -o -name "*.h" \) -type f -exec clang-format -i --style=Google {} +
+
+google_style_check:
+	find . \( -name "*.c" -o -name "*.h" \) -type f -exec clang-format -n --style=Google {} +
 
 # Generate .gcov files
 gcov: clean

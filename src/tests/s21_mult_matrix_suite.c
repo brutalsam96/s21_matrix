@@ -69,6 +69,37 @@ START_TEST(test_mult_matrix_2) {
 }
 END_TEST
 
+START_TEST(test_mult_matrix_3) {
+  matrix_t A, B, C, res;
+
+  s21_create_matrix(2, 2, &A);
+  A.matrix[0][0] = 1;
+  A.matrix[0][1] = 4;
+  A.matrix[1][0] = 8;
+  A.matrix[1][1] = 8;
+
+  s21_create_matrix(2, 2, &B);
+  B.matrix[0][0] = 1;
+  B.matrix[0][1] = 5; 
+  B.matrix[1][0] = 8;
+  B.matrix[1][1] = 8;
+
+  s21_create_matrix(2, 2, &C);
+  C.matrix[0][0] = 33;
+  C.matrix[0][1] = 37;
+  C.matrix[1][0] = 72;
+  C.matrix[1][1] = 104;
+
+  ck_assert_int_eq(s21_mult_matrix(&A, &B, &res), 0);
+  ck_assert_int_eq(s21_eq_matrix(&C, &res), 1);
+
+  s21_remove_matrix(&A);
+  s21_remove_matrix(&B);
+  s21_remove_matrix(&C);
+  s21_remove_matrix(&res);
+}
+END_TEST
+
 START_TEST(test_mult_error) {
   matrix_t A, B, res;
 
@@ -145,6 +176,7 @@ Suite *s21_mult_matrix_suite(void) {
 
   tcase_add_test(tc, test_mult_matrix);
   tcase_add_test(tc, test_mult_matrix_2);
+  tcase_add_test(tc, test_mult_matrix_3);
   tcase_add_test(tc, test_mult_error);
   tcase_add_test(tc, test_mult_error_2);
   tcase_add_test(tc, test_mult_error_3);
